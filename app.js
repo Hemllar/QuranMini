@@ -7,7 +7,7 @@
  *  في أي مكان آخر (مثل GitHub Pages) يعمل التطبيق تلقائياً بوضع المحاكاة.
  * ========================================================================== */
 const CONFIG = {
-  BOT_USERNAME: 'QuranMini', // يوزر البوت بدون @ (لرابط الدعوة)
+  BOT_USERNAME: 'QuranMini_bot', // يوزر البوت بدون @ (لرابط الدعوة)
   MODE: 'auto',                      // 'auto' أو 'demo' لإجبار المحاكاة
   API: 'https://api.alquran.cloud/v1',
   TEXT_EDITION: 'quran-uthmani',
