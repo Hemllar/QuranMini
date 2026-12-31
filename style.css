@@ -1,0 +1,89 @@
+:root {
+  --bg: var(--tg-theme-bg-color, #fdfaf3);
+  --text: var(--tg-theme-text-color, #1f2a24);
+  --hint: var(--tg-theme-hint-color, #7d857f);
+  --btn: var(--tg-theme-button-color, #1f7a5a);
+  --btn-text: var(--tg-theme-button-text-color, #ffffff);
+  --surface: var(--tg-theme-secondary-bg-color, #f1ebdd);
+  --gold: #c9a227;
+  --quran: "Amiri Quran", "Scheherazade New", "Amiri", serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Amiri", system-ui, sans-serif; font-size: 17px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+main { max-width: 720px; margin: 0 auto; padding: 0 14px 40px; }
+h2, h3 { margin: 0 0 10px; }
+.muted { color: var(--hint); margin: 6px 0; }
+
+.top { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 14px; }
+.tabs { display: flex; gap: 6px; max-width: 720px; margin: 0 auto; background: var(--surface); border-radius: 14px; padding: 4px; }
+.tab { flex: 1; border: 0; background: none; color: var(--text); padding: 9px; border-radius: 11px; font: inherit; cursor: pointer; }
+.tab.active { background: var(--btn); color: var(--btn-text); }
+.demo { margin: 6px auto 0; text-align: center; font-size: 13px; color: var(--gold); }
+
+.btn { border: 1px solid transparent; border-radius: 12px; padding: 10px 16px; font: inherit; cursor: pointer; background: var(--btn); color: var(--btn-text); }
+.btn:disabled { opacity: .5; }
+.btn.ghost { background: transparent; color: var(--text); border-color: var(--hint); }
+.btn.link { background: none; color: var(--btn); padding: 6px 0; }
+.btn.gold { background: linear-gradient(135deg, #e8cc6a, #b8901c); color: #2b2104; font-weight: 700; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+input, select { font: inherit; color: var(--text); background: var(--surface); border: 1px solid transparent; border-radius: 12px; padding: 9px 12px; min-width: 0; }
+.controls { display: flex; gap: 8px; margin: 8px 0; }
+.controls select { flex: 1; }
+#pageInput { width: 84px; text-align: center; }
+
+.mushaf { min-height: 60vh; border: 1px solid var(--gold); border-radius: 18px; padding: 18px 14px; text-align: justify; text-align-last: center; }
+.surah-head { text-align: center; border-block: 2px solid var(--gold); padding: 4px; margin: 14px 0; font-weight: 700; }
+.basmala { display: block; text-align: center; font-family: var(--quran); font-size: 26px; line-height: 2.2; }
+.ayah { font-family: var(--quran); font-size: 27px; line-height: 2.4; cursor: pointer; border-radius: 8px; }
+.ayah.active { background: rgba(201, 162, 39, .25); }
+.num { color: var(--gold); font-size: .85em; white-space: nowrap; }
+.pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+
+.card { background: var(--surface); border-radius: 18px; padding: 16px; margin: 12px 0; }
+.card input { width: 100%; margin-bottom: 10px; }
+.card .btn.ghost { border-color: var(--hint); }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(128,128,128,.2); }
+.list button { all: unset; cursor: pointer; width: 100%; }
+.progress { height: 14px; background: var(--bg); border-radius: 10px; overflow: hidden; }
+#roomBar { height: 100%; width: 0; background: linear-gradient(90deg, #b8901c, #f0d878); transition: width .5s; }
+.juz-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+.juz { border: 1px solid var(--hint); background: var(--bg); color: var(--text); border-radius: 10px; padding: 6px 2px; font: inherit; cursor: pointer; overflow: hidden; }
+.juz small { display: block; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 16px; }
+.juz.taken { border-color: var(--btn); }
+.juz.mine { background: var(--btn); color: var(--btn-text); }
+.juz.done { background: var(--gold); border-color: var(--gold); color: #221a02; }
+
+.overlay { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.65); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 520px; background: var(--bg); border-radius: 20px 20px 0 0; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+#sheetActions { display: flex; flex-direction: column; gap: 8px; }
+.story-box { margin: auto; padding: 12px; width: 100%; max-width: 420px; max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: 10px; align-items: center; color: #fff; text-align: center; }
+.story-box .btn.ghost { color: #fff; }
+#previewImg { max-width: 100%; max-height: 72vh; border-radius: 12px; }
+
+/* البطاقة تُرسم بمقاس ثابت 360×640 (نسبة 9:16) ثم تُصدَّر بدقة 1080×1920 */
+#storyStage { overflow: hidden; flex: none; }
+.story-card { width: 360px; height: 640px; padding: 22px; transform-origin: top left; direction: rtl; }
+#storyStage { direction: ltr; }
+.frame { height: 100%; border: 2px solid currentColor; outline: 1px solid currentColor; outline-offset: 5px; border-radius: 16px; padding: 24px 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; text-align: center; }
+.ornament { font-size: 40px; font-family: var(--quran); }
+#storyText { margin: 0; font-family: var(--quran); line-height: 2.1; letter-spacing: 0; }
+#storyRef { margin: 0; font-size: 17px; }
+.night  { background: linear-gradient(160deg, #0b1026, #1b2350 55%, #05070f); color: #e9cf7a; }
+.marble { background: linear-gradient(125deg, #f7f5f0 0%, #e4e1da 30%, #faf9f6 50%, #dcd9d2 72%, #f4f2ed 100%); color: #3c4a45; }
+.golden { background: linear-gradient(165deg, #fbe7a1, #d4a82f 50%, #8a6410); color: #2e2104; }
+.swatches { display: flex; gap: 8px; }
+.swatch { border: 2px solid transparent; border-radius: 10px; padding: 7px 10px; font: inherit; font-size: 14px; cursor: pointer; }
+.swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--gold); }
+
+#toast { position: fixed; bottom: 24px; inset-inline: 20px; z-index: 40; background: #222; color: #fff; padding: 12px; border-radius: 12px; text-align: center; }
+#sparks { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 30; }
+.spark { position: absolute; bottom: -20px; color: var(--gold); animation: rise 1.8s ease-out forwards; }
+@keyframes rise { to { transform: translateY(-80vh) rotate(220deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .spark { display: none; } #roomBar { transition: none; } }
