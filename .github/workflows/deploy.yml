@@ -23,4 +23,6 @@ jobs:
       - name: Upload front-end only
         env:
           TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
-        run: npx -y -p @tgcloud/cli tgcloud push public/
+        run: |
+          npx -y -p @tgcloud/cli tgcloud fetch
+          npx -y -p @tgcloud/cli tgcloud push public/
