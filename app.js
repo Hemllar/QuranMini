@@ -7,7 +7,7 @@
  *  في أي مكان آخر (مثل GitHub Pages) يعمل التطبيق تلقائياً بوضع المحاكاة.
  * ========================================================================== */
 const CONFIG = {
-  BOT_USERNAME: 'QuranMini_bot', // يوزر البوت بدون @ (لرابط الدعوة)
+  BOT_USERNAME: 'QuranMini_bot',     // يوزر البوت بدون @ (لرابط الدعوة)
   MODE: 'auto',                      // 'auto' أو 'demo' لإجبار المحاكاة
   API: 'https://api.alquran.cloud/v1',
   TEXT_EDITION: 'quran-uthmani',
@@ -216,6 +216,25 @@ const CONFIG = {
     else stopAudio();
   });
 
+  /* ---------- حجم الخط ---------- */
+  const FONT_STEPS = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
+  let fontStep = Number(store.get('quran.fontStep', 1));
+  function applyFont() {
+    fontStep = Math.min(FONT_STEPS.length - 1, Math.max(0, fontStep || 0));
+    document.documentElement.style.setProperty('--fs', FONT_STEPS[fontStep]);
+    $('fontDown').disabled = fontStep === 0;
+    $('fontUp').disabled = fontStep === FONT_STEPS.length - 1;
+  }
+  function changeFont(delta) {
+    haptic();
+    fontStep += delta;
+    applyFont();
+    store.set('quran.fontStep', fontStep);
+  }
+  $('fontDown').onclick = () => changeFont(-1);
+  $('fontUp').onclick = () => changeFont(1);
+  applyFont();
+
   /* ---------- التنقل ---------- */
   $('prevPage').onclick = () => { haptic(); loadPage(currentPage - 1); };
   $('nextPage').onclick = () => { haptic(); loadPage(currentPage + 1); };
@@ -353,10 +372,13 @@ const CONFIG = {
       // إن غادر المستخدم الحلقة أثناء المزامنة الصامتة فلا نعيده إليها
       if (quiet && room !== before) return false;
       const cheered = before && before.id === data.id && data.cheerCount > before.cheerCount;
+      // نحتفل لحظة اكتمال الأجزاء الثلاثين، أو عند أول فتح لحلقة مكتملة
+      const complete = (k) => k.juz.filter((j) => j.done).length === 30;
+      const celebrate = complete(data) && !(before && before.id === data.id && complete(before));
       room = data;
       remember(data);
       renderRoom();
-      if (cheered) sparkle();
+      if (cheered || celebrate) sparkle();
       return true;
     } catch (err) {
       if (!quiet) {
@@ -376,6 +398,8 @@ const CONFIG = {
     $('roomStats').textContent = `تم ${ar(done)} من ${ar(30)} جزءاً · المشاركون: ${ar(room.members.length)}`;
     $('roomCheer').textContent = room.cheerCount
       ? `✨ ${ar(room.cheerCount)} تشجيع · آخرها من ${room.lastCheerBy}` : 'كن أول من يشجّع';
+
+    $('khatmDone').hidden = done < 30;
 
     const grid = $('juzGrid');
     grid.replaceChildren();
@@ -428,6 +452,19 @@ const CONFIG = {
     $('khCreate').disabled = true;
     if (await request('createKhatmah', { title })) { $('khTitle').value = ''; haptic('success'); }
     $('khCreate').disabled = false;
+  };
+  // ختمة جديدة: حلقة جديدة بالاسم نفسه، ثم يُدعى إليها المشاركون
+  $('newRound').onclick = async () => {
+    if (!room) return;
+    haptic();
+    const button = $('newRound');
+    button.disabled = true;
+    const title = (room.title.replace(/ \(جديدة\)$/, '').slice(0, 50)) + ' (جديدة)';
+    if (await request('createKhatmah', { title })) {
+      window.scrollTo(0, 0);
+      toast('أُنشئت الحلقة. اضغط «دعوة» لمشاركة رابطها');
+    }
+    button.disabled = false;
   };
   $('khBack').onclick = () => { room = null; renderHome(); };
   $('syncBtn').onclick = async () => {
