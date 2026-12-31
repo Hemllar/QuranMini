@@ -27,6 +27,11 @@
         <select id="juzSelect" aria-label="الجزء"><option value="">الجزء</option></select>
         <input id="pageInput" type="number" min="1" max="604" inputmode="numeric" aria-label="رقم الصفحة">
       </div>
+      <div class="font-tools">
+        <span>حجم الخط</span>
+        <button id="fontDown" class="btn ghost" aria-label="تصغير الخط">أ−</button>
+        <button id="fontUp" class="btn ghost" aria-label="تكبير الخط">أ+</button>
+      </div>
       <article id="page" class="mushaf" aria-live="polite"></article>
       <div class="pager">
         <button id="prevPage" class="btn ghost">السابقة</button>
@@ -63,6 +68,12 @@
             <button id="syncBtn" class="btn ghost">مزامنة</button>
             <button id="inviteBtn" class="btn ghost">دعوة</button>
           </div>
+        </div>
+        <div id="khatmDone" class="card done-card" hidden>
+          <h2>🎉 تمّت الختمة المباركة</h2>
+          <p class="dua">اللهم اجعل القرآن العظيم ربيع قلوبنا، ونور صدورنا، وجلاء أحزاننا، وذهاب همومنا.</p>
+          <p class="dua">﴿ رَبَّنَا تَقَبَّلْ مِنَّآ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلْعَلِيمُ ﴾</p>
+          <button id="newRound" class="btn gold">ابدأ ختمة جديدة</button>
         </div>
         <div class="card">
           <h3>الأجزاء</h3>
