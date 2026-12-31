@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>القرآن الكريم · الختمة الحية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="read" role="tab">المصحف</button>
+      <button class="tab" data-tab="khatmah" role="tab">الختمة الحية</button>
+    </nav>
+    <p id="demoBadge" class="demo" hidden>وضع المحاكاة: البيانات تجريبية ومحفوظة على هذا الجهاز فقط</p>
+  </header>
+
+  <main>
+    <!-- ===== المصحف ===== -->
+    <section id="view-read" class="view">
+      <div class="controls">
+        <select id="surahSelect" aria-label="السورة"><option value="">السورة</option></select>
+        <select id="juzSelect" aria-label="الجزء"><option value="">الجزء</option></select>
+        <input id="pageInput" type="number" min="1" max="604" inputmode="numeric" aria-label="رقم الصفحة">
+      </div>
+      <article id="page" class="mushaf" aria-live="polite"></article>
+      <div class="pager">
+        <button id="prevPage" class="btn ghost">السابقة</button>
+        <span id="pageLabel"></span>
+        <button id="nextPage" class="btn ghost">التالية</button>
+      </div>
+    </section>
+
+    <!-- ===== الختمة ===== -->
+    <section id="view-khatmah" class="view" hidden>
+      <div id="khHome">
+        <div class="card">
+          <h2>حلقة ختمة جديدة</h2>
+          <input id="khTitle" type="text" maxlength="60" placeholder="مثال: ختمة العائلة">
+          <button id="khCreate" class="btn">إنشاء الحلقة</button>
+        </div>
+        <div class="card">
+          <h2>حلقاتي</h2>
+          <ul id="khList" class="list"></ul>
+        </div>
+      </div>
+
+      <div id="khRoom" hidden>
+        <button id="khBack" class="btn link">رجوع إلى حلقاتي</button>
+        <div class="card">
+          <h2 id="roomTitle"></h2>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="30">
+            <div id="roomBar"></div>
+          </div>
+          <p id="roomStats" class="muted"></p>
+          <p id="roomCheer" class="muted"></p>
+          <div class="row">
+            <button id="cheerBtn" class="btn gold">أرسل تشجيعاً</button>
+            <button id="syncBtn" class="btn ghost">مزامنة</button>
+            <button id="inviteBtn" class="btn ghost">دعوة</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>الأجزاء</h3>
+          <p class="muted">اضغط على جزء لحجزه أو قراءته أو إتمامه.</p>
+          <div id="juzGrid" class="juz-grid"></div>
+        </div>
+        <div class="card">
+          <h3>المشاركون</h3>
+          <ul id="memberList" class="list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- قائمة الخيارات السفلية -->
+  <div id="sheet" class="overlay" hidden>
+    <div class="sheet">
+      <h3 id="sheetTitle"></h3>
+      <div id="sheetActions"></div>
+      <button class="btn ghost" data-close>إلغاء</button>
+    </div>
+  </div>
+
+  <!-- مولّد بطاقة القصة -->
+  <div id="story" class="overlay" hidden>
+    <div class="story-box">
+      <div id="storyStage">
+        <div id="storyCard" class="story-card night">
+          <div class="frame">
+            <div class="ornament">۞</div>
+            <p id="storyText"></p>
+            <p id="storyRef"></p>
+          </div>
+        </div>
+      </div>
+      <div class="swatches" role="radiogroup" aria-label="الخلفية">
+        <button class="swatch night active" data-bg="night">ليلي فاخر</button>
+        <button class="swatch marble" data-bg="marble">رخامي هادئ</button>
+        <button class="swatch golden" data-bg="golden">تدرج ذهبي</button>
+      </div>
+      <div class="row">
+        <button id="shareCard" class="btn">مشاركة</button>
+        <button id="sendCardBtn" class="btn">إرسال لمحادثتي</button>
+        <button id="saveCard" class="btn ghost">حفظ</button>
+        <button class="btn ghost" data-close>إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- معاينة الصورة للحفظ بالضغط المطوّل -->
+  <div id="preview" class="overlay" hidden>
+    <div class="story-box">
+      <p>اضغط مطوّلاً على الصورة ثم اختر «حفظ الصورة»</p>
+      <img id="previewImg" alt="بطاقة الآية">
+      <button class="btn" data-close>تم</button>
+    </div>
+  </div>
+
+  <div id="toast" role="status" hidden></div>
+  <div id="sparks" aria-hidden="true"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
