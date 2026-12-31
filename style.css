@@ -41,8 +41,8 @@ input, select { font: inherit; color: var(--text); background: var(--surface); b
 
 .mushaf { min-height: 60vh; border: 1px solid var(--gold); border-radius: 18px; padding: 18px 14px; text-align: justify; text-align-last: center; }
 .surah-head { text-align: center; border-block: 2px solid var(--gold); padding: 4px; margin: 14px 0; font-weight: 700; }
-.basmala { display: block; text-align: center; font-family: var(--quran); font-size: 26px; line-height: 2.2; }
-.ayah { font-family: var(--quran); font-size: 27px; line-height: 2.4; cursor: pointer; border-radius: 8px; }
+.basmala { display: block; text-align: center; font-family: var(--quran); font-size: calc(26px * var(--fs, 1)); line-height: 2.2; }
+.ayah { font-family: var(--quran); font-size: calc(27px * var(--fs, 1)); line-height: 2.4; cursor: pointer; border-radius: 8px; }
 .ayah.active { background: rgba(201, 162, 39, .25); }
 .num { color: var(--gold); font-size: .85em; white-space: nowrap; }
 .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
@@ -89,3 +89,8 @@ input, select { font: inherit; color: var(--text); background: var(--surface); b
 .spark { position: absolute; bottom: -20px; color: var(--gold); animation: rise 1.8s ease-out forwards; }
 @keyframes rise { to { transform: translateY(-80vh) rotate(220deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .spark { display: none; } #roomBar { transition: none; } }
+
+.font-tools { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 8px; color: var(--hint); }
+.font-tools .btn { padding: 4px 16px; }
+.done-card { text-align: center; border: 2px solid var(--gold); }
+.done-card .dua { font-family: var(--quran); font-size: 22px; line-height: 2.2; }
